@@ -30,13 +30,13 @@ The two types suit different places. An NFC tag needs a physical tap, so it work
 
 ## No app to install
 
-Every step between hearing about the game and playing it loses players, and installing an app is the biggest step. We do not have a credible industry figure for how many players an app download costs you, and we are not going to invent one.
+Every step between hearing about the game and playing it loses players, and installing an app is the biggest step. We have no reliable figure for how many players an app download costs you.
 
 Treasure Hunt runs in the phone browser, with no app and no wallet to set up. At Lisboa Games Week, 2,622 people accepted the terms and 2,221 of them went on to earn points.
 
 ## How people move through a hall
 
-The order in which each player found tags shows how they moved. In Pavilion 4 it followed a clear pattern.
+The order in which each player found tags shows how they moved through Pavilion 4.
 
 People started at the front. 30% of days of play began in the entrance zone, which had 14% of all finds. The first tag of the day was a median 25 m from the entrance. By the 20th tag it was 69 m, about where a random order would put it.
 
@@ -46,7 +46,7 @@ We read that as an argument for groups of tags in each zone rather than single t
 
 ## What one tag does for a stand
 
-13 exhibitors had a tag at their stand. A stand with one tag was found by a median of 702 players, 37% of everyone who found tags after it went up. Across the seven stands with a single tag, the share ran from 33% to 46%.
+13 exhibitors had a tag at their stand. The median stand with one tag was found by 702 players. As a share of everyone who found tags after the stand's tag went up, the seven stands with a single tag ran from 33% to 46%, with a median of 37%.
 
 A find is not a visit. It tells you how many players came to the tag, not how long they stayed or whether they spoke to anyone, and the report labels it that way.
 
@@ -77,7 +77,7 @@ Every find is recorded on a blockchain, and we pay the transaction fees, so play
 ## Running one yourself
 
 - Split the floor into zones and put several tags in each, with more at the back and in the food court than at the entrance.
-- Offer every exhibitor a tag. At Lisboa Games Week a stand with one tag was found by a median 37% of players.
+- Offer every exhibitor a tag. At Lisboa Games Week the median stand with one tag was found by 37% of the players who found tags after it went up.
 - Tie some tags to the programme and put them up when a session starts.
 - Let players hide their own tags. By the third day they were close to half of all finds.
 - Hand sponsors' prizes out at their own stands, and staff the prize desk for the afternoon.
