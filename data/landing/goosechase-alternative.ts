@@ -43,7 +43,7 @@ export const content: LandingContent = {
       icon: "Target",
       title: "Drive sponsor foot traffic",
       description:
-        "Put checkpoints at sponsor booths and quiet corners to pull crowds where you want them. At one trade show a back-corner booth got a checkpoint, attendees kept arriving to scan it, saw the products and bought. At Lisboa Games Week a stand with a single tag was found by a median of 702 players over four days.",
+        "Put checkpoints at sponsor booths and quiet corners to pull crowds where you want them. At one trade show a back-corner booth got a checkpoint, attendees kept arriving to scan it, saw the products and bought. At Lisboa Games Week the median stand with a single tag was found by 702 players over four days.",
     },
     {
       icon: "BarChart3",
@@ -131,7 +131,7 @@ export const content: LandingContent = {
     },
     {
       q: "How many players can it handle at once?",
-      a: "At Lisboa Games Week up to 288 players were active in a single hour, and the busiest ten minutes logged 559 finds.",
+      a: "The most so far was at Lisboa Games Week: 288 players active in a single hour, and 559 finds in the busiest ten minutes.",
     },
   ],
 
