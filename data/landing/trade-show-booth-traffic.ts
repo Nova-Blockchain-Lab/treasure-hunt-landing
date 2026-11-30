@@ -12,26 +12,26 @@ export const content: LandingContent = {
   headlineHighlight: "Booth Traffic",
   subhead:
     "Hide a checkpoint at each booth and the floor turns into a game. Attendees tap to play in their phone browser, with nothing to install, and chase finds straight to the booths you want them to visit.",
-  trust: "Numbers below are from the Portugal Smart Cities Summit, May 2026",
+  trust: "Numbers below are from the Portugal Smart Cities Summit (May 2026) and Lisboa Games Week (November 2026)",
   primaryCta: "Plan Your Event",
 
   stats: [
-    { value: "103", label: "booths as checkpoints" },
-    { value: "8,123", label: "booth visits logged" },
-    { value: "77", label: "median finds per booth" },
-    { value: "77%", label: "booths past 50 finds" },
+    { value: "103", label: "booths tagged (Smart Cities)" },
+    { value: "77", label: "median finds per booth (Smart Cities)" },
+    { value: "702", label: "players per one-tag stand (Games Week median)" },
+    { value: "52,543", label: "finds in four days (Games Week)" },
   ],
 
   benefitsHeading: "Pull crowds to",
   benefitsHighlight: "every booth on the floor",
   benefitsIntro:
-    "Trade show foot traffic clusters near the entrance and the big sponsors. Everyone who has exhibited from a back aisle knows the feeling. At the Portugal Smart Cities Summit we turned all 103 exhibitor stands into checkpoints and watched what happened: the busiest booth logged 245 finds, the median booth logged 77, and only 9 of the 103 finished under 25. A checkpoint at each booth gives attendees a reason to walk the whole floor, and it gives you a number for how well that worked.",
+    "Trade show foot traffic clusters near the entrance and the big sponsors. Everyone who has exhibited from a back aisle knows the feeling. At the Portugal Smart Cities Summit we turned all 103 exhibitor stands into checkpoints and watched what happened: the busiest booth logged 245 finds, the median booth logged 77, and only 9 of the 103 finished under 25. At Lisboa Games Week, a four-day games fair at FIL in November 2026, 13 exhibitor stands had tags, and a stand with a single tag was found by a median of 702 players. A checkpoint at each booth gives attendees a reason to walk the whole floor, and it gives you a number for how well that worked.",
   benefits: [
     {
       icon: "Target",
       title: "Traffic reaches the back aisles",
       description:
-        "Put a checkpoint at each booth and attendees come to scan it. At one event a vendor stuck in a back corner had a checkpoint hidden there. People kept arriving to scan, saw the products and bought. It turned their weekend around. Across the Smart Cities floor, 79 of 103 booths passed 50 recorded visits, including the ones nobody would have walked to on their own.",
+        "Put a checkpoint at each booth and attendees come to scan it. At one event a vendor stuck in a back corner had a checkpoint hidden there. People kept arriving to scan, saw the products and bought. It turned their weekend around. Across the Smart Cities floor, 79 of 103 booths passed 50 recorded visits, including the ones nobody would have walked to on their own. At Lisboa Games Week each of the hall's ten zones was reached by at least 45% of players, and the rear hall by 68%.",
     },
     {
       icon: "Nfc",
@@ -61,7 +61,7 @@ export const content: LandingContent = {
       icon: "Gift",
       title: "Rewards attendees actually want",
       description:
-        "Points convert to real merch in an in-app store, so working the floor pays off in something people take home. 717 items were claimed at Smart Cities and 91% of players claimed a reward at least once. Exhibitors can put their own merch in the store, which is a cheaper way to place branded items in hands than a giveaway table.",
+        "Points convert to real merch in an in-app store, so working the floor pays off in something people take home. 717 items were claimed at Smart Cities and 91% of players claimed a reward at least once. Exhibitors can put their own merch in the store, which is a cheaper way to place branded items in hands than a giveaway table. A stand can also hand out its own prizes: at Lisboa Games Week, Maggi gave 121 prizes to 88 players who came to its stand to collect them.",
     },
   ],
 
@@ -109,7 +109,7 @@ export const content: LandingContent = {
       {
         title: "Place a checkpoint per booth",
         description:
-          "We work from the floor plan and put an NFC tag or QR checkpoint at each exhibitor stand, including the back corners that normally get skipped. Checkpoints can also go on stages, catering areas and registration, which is how you find out where people actually cluster between sessions.",
+          "We work from the floor plan and put an NFC tag or QR checkpoint at each exhibitor stand, including the back corners that normally get skipped. Checkpoints can also go on stages, catering areas and registration, which is how you find out where people actually cluster between sessions. Players work through one area before moving on: at Lisboa Games Week 60% of moves between two tags stayed in the same zone, against 12% if they had moved at random. A booth in a quiet corner does better with other tags near it.",
       },
       {
         title: "Attendees tap to play",
@@ -136,7 +136,7 @@ export const content: LandingContent = {
     },
     {
       q: "How many booths can we cover?",
-      a: "From a handful to the whole floor. The Portugal Smart Cities Summit ran 103 booth checkpoints across six zones of the hall, stage areas included.",
+      a: "From a handful to the whole floor. The Portugal Smart Cities Summit ran 103 booth checkpoints across six zones of the hall, stage areas included. Lisboa Games Week had 107 tags in a hall divided into ten zones, with 13 exhibitor stands among the places tagged.",
     },
     {
       q: "What do exhibitors and sponsors get out of it?",
@@ -144,7 +144,11 @@ export const content: LandingContent = {
     },
     {
       q: "Does it actually reach the quiet booths, or just the popular ones?",
-      a: "Traffic is never perfectly even, but it spreads a lot further than it does on its own. At Smart Cities the top booth recorded 245 finds and the median booth recorded 77, with 79 of the 103 booths past 50. Nine finished under 25.",
+      a: "Traffic is never perfectly even, but it spreads a lot further than it does on its own. At Smart Cities the top booth recorded 245 finds and the median booth recorded 77, with 79 of the 103 booths past 50. Nine finished under 25. Lisboa Games Week showed a similar spread: 30% of days of play began in the entrance zone, but that zone had only 14% of finds, and the far end of the hall by the main stage was still reached by 46% of players.",
+    },
+    {
+      q: "How many visitors will one checkpoint bring to a booth?",
+      a: "At Lisboa Games Week, with 2,221 players over four days, a stand with one tag was found by a median of 702 players. That is 37% of the players who found tags after the tag went up, and the seven one-tag stands ranged from 33% to 46%. The six stands with two or three tags reached between 37% and 60%. The highest, 60%, was the one stand whose two tags sat in two different zones.",
     },
     {
       q: "What if a phone can't read NFC?",

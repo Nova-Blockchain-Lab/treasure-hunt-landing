@@ -12,7 +12,7 @@ export const content: LandingContent = {
   headlineHighlight: "Built for Live Events",
   subhead:
     "Goosechase is a solid scavenger-hunt app. If you run conferences, festivals or expo booths and want players in the game without downloading anything, Treasure Hunt takes a different route: NFC tags and QR checkpoints that open in the phone browser.",
-  trust: "Deployed at ETHDenver, Future Maker and the Portugal Smart Cities Summit",
+  trust: "Deployed at Lisboa Games Week, ETHDenver, Future Maker and the Portugal Smart Cities Summit",
   primaryCta: "Plan Your Event",
 
   stats: [
@@ -43,7 +43,7 @@ export const content: LandingContent = {
       icon: "Target",
       title: "Drive sponsor foot traffic",
       description:
-        "Put checkpoints at sponsor booths and quiet corners to pull crowds where you want them. At one trade show a back-corner booth got a checkpoint, attendees kept arriving to scan it, saw the products and bought.",
+        "Put checkpoints at sponsor booths and quiet corners to pull crowds where you want them. At one trade show a back-corner booth got a checkpoint, attendees kept arriving to scan it, saw the products and bought. At Lisboa Games Week a stand with a single tag was found by a median of 702 players over four days.",
     },
     {
       icon: "BarChart3",
@@ -61,7 +61,7 @@ export const content: LandingContent = {
       icon: "Award",
       title: "Proven at conferences",
       description:
-        "Run at ETHDenver, the Portugal Smart Cities Summit, NOVA IMS events and a city festival. Real venues with hundreds of players, not demos.",
+        "Run at Lisboa Games Week, where 2,221 players found tags 52,543 times over four days, and at ETHDenver, the Portugal Smart Cities Summit, NOVA IMS events and a city festival.",
     },
   ],
 
@@ -92,7 +92,7 @@ export const content: LandingContent = {
       },
       {
         label: "Proven at conferences",
-        us: "ETHDenver, Portugal Smart Cities Summit, NOVA IMS events",
+        us: "Lisboa Games Week (2,221 players), ETHDenver, Portugal Smart Cities Summit, NOVA IMS events",
         them: "Widely used for education, team building and community events",
       },
       {
@@ -127,7 +127,11 @@ export const content: LandingContent = {
     },
     {
       q: "Has Treasure Hunt run at real conferences?",
-      a: "Yes. It has run end to end at nine events, among them ETHDenver, the Portugal Smart Cities Summit, Lisboa Games Week, several NOVA IMS events and a city festival. Added up event by event, that is 3,505 players and 71,346 finds.",
+      a: "Yes. It has run end to end at nine events, among them ETHDenver, the Portugal Smart Cities Summit, Lisboa Games Week, several NOVA IMS events and a city festival. Added up event by event, that is 3,505 players and 71,346 finds. The largest was Lisboa Games Week, a four-day fair at FIL in Lisbon, with 2,221 players and 52,543 finds.",
+    },
+    {
+      q: "How many players can it handle at once?",
+      a: "At Lisboa Games Week up to 288 players were active in a single hour, and the busiest ten minutes logged 559 finds.",
     },
   ],
 
