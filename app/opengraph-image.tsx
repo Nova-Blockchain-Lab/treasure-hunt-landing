@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { ImageResponse } from 'next/og'
+import { SITE, num } from '@/data/events'
 
 // No `runtime = 'edge'`: it served HTTP 500 on Vercel (see CLAUDE.md, Static SSG).
 // This renders once at build time, so the files below are read from the repo.
@@ -14,11 +15,11 @@ export const contentType = 'image/png'
 
 const file = (path: string) => readFile(join(process.cwd(), path))
 
-// Figures from TREASURE_HUNT_FACTSHEET.md (25 Nov 2026, full LGW report), nine measured events.
+// Site totals from data/events.ts (events with a published report).
 const STATS = [
-  ['9', 'events'],
-  ['3,505', 'players'],
-  ['71,346', 'finds'],
+  [String(SITE.events), 'events'],
+  [num(SITE.players), 'players'],
+  [num(SITE.finds), 'finds'],
 ]
 
 export default async function OgImage() {

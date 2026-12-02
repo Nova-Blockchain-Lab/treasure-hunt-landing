@@ -1097,6 +1097,21 @@ Left alone, on purpose:
 - GSC still shows `/#demo`, `/#what`, `/#how`, `/#media` as sitelinks; the home
   was last crawled 20 Nov, a day before the redesign removed them.
 
+## 2 Dec 2026: event totals come from data/events.ts
+
+- `data/events.ts` lists every event with public play (15 so far) and computes
+  `SITE` (events with a published report, the totals the site shows) and `ALL`
+  (every event, used off the site: LinkedIn About, outreach). Never type a
+  global total by hand; this replaces the hand-typed copies listed under 25 Nov.
+- Wired in: `hero.trustBadge` placeholders `{finds} {players} {prizes} {events}`
+  (filled in `dictionaries/index.ts`), the stats strip of 16 landing pages
+  (`approx()`), the Goosechase FAQ and Scavify benefit (`num()`, `word()`), the
+  llms.txt totals line, the OG card, and `OG_IMAGE`'s `?v=`, which includes the
+  totals so a new event busts X/LinkedIn card caches.
+- New event: add the row, set `report` when its report ships (only then do the
+  site totals move), and add its llms.txt line. The copies off the site are
+  listed in the file's header.
+
 ## 25 Nov 2026: nine events, ETHDenver merge, brand voice
 
 - **The site counts nine events** (owner's decision): six reports live here, and

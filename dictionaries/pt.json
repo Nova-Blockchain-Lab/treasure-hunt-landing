@@ -13,7 +13,7 @@
     "tagline": "Coloque checkpoints nos stands dos patrocinadores e nas zonas por onde pouca gente passa. Os participantes encostam o telemóvel, ganham pontos e trocam-nos por prémios. Corre no browser, sem nada para instalar.",
     "bookDemo": "Planear o Seu Evento",
     "seeResults": "Ver os resultados",
-    "trustBadge": "71.346 tesouros encontrados · 3.505 jogadores · 3.787 prémios trocados, em nove eventos",
+    "trustBadge": "{finds} tesouros encontrados · {players} jogadores · {prizes} prémios trocados, em {events} eventos",
     "demo": {
       "label": "Experimente: toque nos checkpoints",
       "rooms": [

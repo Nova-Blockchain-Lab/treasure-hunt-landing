@@ -13,7 +13,7 @@
     "tagline": "You place checkpoints at sponsor booths and in the areas people skip. Attendees tap them with their phone, earn points and spend them on rewards. It runs in the browser, with no app to install.",
     "bookDemo": "Plan Your Event",
     "seeResults": "See the results",
-    "trustBadge": "71,346 finds · 3,505 players · 3,787 prizes redeemed, across nine events",
+    "trustBadge": "{finds} finds · {players} players · {prizes} prizes redeemed, across {events} events",
     "demo": {
       "label": "Try it: tap the checkpoints",
       "rooms": [

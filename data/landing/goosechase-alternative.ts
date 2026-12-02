@@ -1,4 +1,5 @@
 import type { LandingContent } from "@/lib/landing/types"
+import { SITE, approx, num, word } from "@/data/events"
 
 export const content: LandingContent = {
   slug: "goosechase-alternative",
@@ -16,10 +17,10 @@ export const content: LandingContent = {
   primaryCta: "Plan Your Event",
 
   stats: [
-    { value: "71,000+", label: "treasures found" },
-    { value: "3,500+", label: "players" },
-    { value: "3,700+", label: "prizes redeemed" },
-    { value: "9", label: "events" },
+    { value: approx(SITE.finds), label: "treasures found" },
+    { value: approx(SITE.players), label: "players" },
+    { value: approx(SITE.prizes), label: "prizes redeemed" },
+    { value: String(SITE.events), label: "events" },
   ],
 
   benefitsHeading: "Why teams pick",
@@ -127,7 +128,7 @@ export const content: LandingContent = {
     },
     {
       q: "Has Treasure Hunt run at real conferences?",
-      a: "Yes. It has run end to end at nine events, among them ETHDenver, the Portugal Smart Cities Summit, Lisboa Games Week, several NOVA IMS events and a city festival. Added up event by event, that is 3,505 players and 71,346 finds. The largest was Lisboa Games Week, a four-day fair at FIL in Lisbon, with 2,221 players and 52,543 finds.",
+      a: `Yes. It has run end to end at ${word(SITE.events)} events, among them ETHDenver, the Portugal Smart Cities Summit, Lisboa Games Week, several NOVA IMS events and a city festival. Added up event by event, that is ${num(SITE.players)} players and ${num(SITE.finds)} finds. The largest was Lisboa Games Week, a four-day fair at FIL in Lisbon, with 2,221 players and 52,543 finds.`,
     },
     {
       q: "How many players can it handle at once?",
