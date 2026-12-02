@@ -1,5 +1,6 @@
 import type { Locale } from '@/i18n/config'
 import { defaultLocale } from '@/i18n/config'
+import { SITE, num } from '@/data/events'
 
 const dictionaries = {
   en: () => import('./en.json').then((m) => m.default),
@@ -19,6 +20,10 @@ const dictionaries = {
 // of 404 for every dotted URL. Falling back lets notFound() win and return 404.
 // Repeated 5xx responses make Google throttle crawling of the whole site.
 export const getDictionary = (locale: Locale) =>
-  (dictionaries[locale] ?? dictionaries[defaultLocale])()
+  (dictionaries[locale] ?? dictionaries[defaultLocale])().then((d) => ({
+    ...d,
+    // hero.trustBadge has {finds} {players} {prizes} {events} placeholders, filled from data/events.ts
+    hero: { ...d.hero, trustBadge: d.hero.trustBadge.replace(/\{(\w+)\}/g, (_, k: keyof typeof SITE) => num(SITE[k], locale)) },
+  }))
 
 export type Dictionary = Awaited<ReturnType<typeof getDictionary>>

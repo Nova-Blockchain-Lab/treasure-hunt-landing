@@ -13,7 +13,7 @@
     "tagline": "Sie platzieren Checkpoints an Sponsorenständen und in Bereichen, in die sonst kaum jemand kommt. Die Teilnehmenden tippen sie mit dem Handy an, sammeln Punkte und lösen sie gegen Prämien ein. Alles läuft im Browser, ohne App.",
     "bookDemo": "Event Planen",
     "seeResults": "Ergebnisse ansehen",
-    "trustBadge": "71.346 gefundene Schätze · 3.505 Spielende · 3.787 eingelöste Preise, bei neun Events",
+    "trustBadge": "{finds} gefundene Schätze · {players} Spielende · {prizes} eingelöste Preise, bei {events} Events",
     "demo": {
       "label": "Ausprobieren: Checkpoints antippen",
       "rooms": [

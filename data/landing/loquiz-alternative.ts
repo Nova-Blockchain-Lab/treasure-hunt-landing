@@ -1,4 +1,5 @@
 import type { LandingContent } from "@/lib/landing/types"
+import { SITE, approx } from "@/data/events"
 
 // Competitor facts checked on 24 Nov 2026 against loquiz.com (home, /pricing,
 // /features, /support/tag/qr, the 2024 offline-game and how-to-start posts).
@@ -19,10 +20,10 @@ export const content: LandingContent = {
   primaryCta: "Plan Your Event",
 
   stats: [
-    { value: "71,000+", label: "treasures found" },
-    { value: "3,500+", label: "players" },
-    { value: "3,700+", label: "prizes redeemed" },
-    { value: "9", label: "events" },
+    { value: approx(SITE.finds), label: "treasures found" },
+    { value: approx(SITE.players), label: "players" },
+    { value: approx(SITE.prizes), label: "prizes redeemed" },
+    { value: String(SITE.events), label: "events" },
   ],
 
   benefitsHeading: "How Treasure Hunt differs",

@@ -1,4 +1,5 @@
 import type { LandingContent } from "@/lib/landing/types"
+import { SITE, approx } from "@/data/events"
 
 export const content: LandingContent = {
   slug: "chasse-au-tresor-entreprise",
@@ -16,10 +17,10 @@ export const content: LandingContent = {
   primaryCta: "Planifier mon événement",
 
   stats: [
-    { value: "71 000+", label: "trésors trouvés" },
-    { value: "3 500+", label: "joueurs" },
-    { value: "3 700+", label: "lots échangés" },
-    { value: "9", label: "événements" },
+    { value: approx(SITE.finds, "fr"), label: "trésors trouvés" },
+    { value: approx(SITE.players, "fr"), label: "joueurs" },
+    { value: approx(SITE.prizes, "fr"), label: "lots échangés" },
+    { value: String(SITE.events), label: "événements" },
   ],
 
   benefitsHeading: "Pourquoi choisir la",

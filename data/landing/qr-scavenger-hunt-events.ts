@@ -1,4 +1,5 @@
 import type { LandingContent } from "@/lib/landing/types"
+import { SITE, approx } from "@/data/events"
 
 export const content: LandingContent = {
   slug: "qr-scavenger-hunt-events",
@@ -16,10 +17,10 @@ export const content: LandingContent = {
   primaryCta: "Plan Your Event",
 
   stats: [
-    { value: "71,000+", label: "treasures found" },
-    { value: "3,500+", label: "players" },
-    { value: "3,700+", label: "prizes redeemed" },
-    { value: "9", label: "events" },
+    { value: approx(SITE.finds), label: "treasures found" },
+    { value: approx(SITE.players), label: "players" },
+    { value: approx(SITE.prizes), label: "prizes redeemed" },
+    { value: String(SITE.events), label: "events" },
   ],
 
   benefitsHeading: "Why run a",

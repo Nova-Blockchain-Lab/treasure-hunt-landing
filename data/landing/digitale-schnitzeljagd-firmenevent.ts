@@ -1,4 +1,5 @@
 import type { LandingContent } from "@/lib/landing/types"
+import { SITE, approx } from "@/data/events"
 
 export const content: LandingContent = {
   slug: "digitale-schnitzeljagd-firmenevent",
@@ -16,10 +17,10 @@ export const content: LandingContent = {
   primaryCta: "Mein Event planen",
 
   stats: [
-    { value: "71.000+", label: "gefundene Schätze" },
-    { value: "3.500+", label: "Spielende" },
-    { value: "3.700+", label: "eingelöste Preise" },
-    { value: "9", label: "Events" },
+    { value: approx(SITE.finds, "de"), label: "gefundene Schätze" },
+    { value: approx(SITE.players, "de"), label: "Spielende" },
+    { value: approx(SITE.prizes, "de"), label: "eingelöste Preise" },
+    { value: String(SITE.events), label: "Events" },
   ],
 
   benefitsHeading: "Warum eine",

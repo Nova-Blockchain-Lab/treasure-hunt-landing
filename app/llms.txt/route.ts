@@ -1,6 +1,7 @@
 // Plain-text summary for LLM crawlers and AI search. Lives at /llms.txt.
 // Content is grounded in the same event data as the reports — no invented
-// numbers. Update the figures here when a new event report ships.
+// numbers. Totals come from data/events.ts; add each new report's line here.
+import { SITE, num, word } from '@/data/events'
 const BASE = 'https://www.treasurehunt.pt'
 
 const body = `# Treasure Hunt
@@ -59,8 +60,8 @@ const body = `# Treasure Hunt
   https://lgw.treasurehunt.pt/report/en
   (in Portuguese: https://lgw.treasurehunt.pt/report)
 
-Totals across these nine events: 3,505 players, 71,346 checkpoint finds and
-3,787 prizes redeemed. Each event is counted on its own and players are not
+Totals across these ${word(SITE.events)} events: ${num(SITE.players)} players, ${num(SITE.finds)} checkpoint finds
+and ${num(SITE.prizes)} prizes redeemed. Each event is counted on its own and players are not
 de-duplicated across events, and NEI contributes phones rather than people.
 The six hunts with a full report on this site (all of the above except Summer
 Bootcamp, NEI and Lisboa Games Week) minted 1,794,280 reward tokens between them.

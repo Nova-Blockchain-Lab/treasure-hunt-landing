@@ -13,7 +13,7 @@
     "tagline": "Colocas puntos de control en los stands de los patrocinadores y en las zonas por las que casi nadie pasa. Los asistentes los tocan con el móvil, ganan puntos y los cambian por premios. Funciona en el navegador, sin instalar ninguna app.",
     "bookDemo": "Planifica tu Evento",
     "seeResults": "Ver los resultados",
-    "trustBadge": "71.346 tesoros encontrados · 3.505 jugadores · 3.787 premios canjeados, en nueve eventos",
+    "trustBadge": "{finds} tesoros encontrados · {players} jugadores · {prizes} premios canjeados, en {events} eventos",
     "demo": {
       "label": "Pruébalo: toca los puntos de control",
       "rooms": [
