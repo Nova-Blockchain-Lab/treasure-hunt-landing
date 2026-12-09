@@ -39,6 +39,7 @@ export const EVENTS: HuntEvent[] = [
   { name: "ETHGlobal Lisbon 2026", dates: "25-26 Jul 2026", players: 21, finds: 43, prizes: 5, report: null },
   { name: "European Researchers' Night (NEI) 2026", dates: "25 Sep 2026", players: 240, finds: 3746, prizes: 659, report: "https://nei.treasurehunt.pt/report" },
   { name: "Lisboa Games Week 2026", dates: "19-22 Nov 2026", players: 2221, finds: 52543, prizes: 1390, report: "https://lgw.treasurehunt.pt/report" },
+  { name: "Blockchain Confluence 2026", dates: "3-4 Dec 2026", players: 140, finds: 514, prizes: 5, report: null },
 ]
 
 const total = (events: HuntEvent[]) => ({
