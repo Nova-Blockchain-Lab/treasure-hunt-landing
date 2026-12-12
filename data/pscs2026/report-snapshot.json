@@ -10794,7 +10794,7 @@
   "chain": {
     "network": "Nova Cidade Testnet",
     "contract": "0xd54bac8612a9df4098e78d8aa7c45ce318be6a62",
-    "explorer": "https://testnet.explorer.novaims.unl.pt",
+    "explorer": "https://wattswap.novaims.unl.pt",
     "snapshotISO": "2026-05-16T13:05:09Z",
     "blockHeight": 43611
   }

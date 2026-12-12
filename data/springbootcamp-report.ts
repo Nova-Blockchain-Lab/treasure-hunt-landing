@@ -8,7 +8,7 @@
 export const TOKEN_NAME = "Spring Bootcamp"
 export const TOKEN_SYMBOL = "SB"
 export const CONTRACT_ADDRESS = "0xe39815326fcad14d2f860b4b5262d5a69647a7ac"
-export const EXPLORER_URL = "https://testnet.explorer.novaims.unl.pt"
+export const EXPLORER_URL = "https://wattswap.novaims.unl.pt"
 export const EVENT_DATE = "2026-04-07"
 
 export const ACTIVITY = [

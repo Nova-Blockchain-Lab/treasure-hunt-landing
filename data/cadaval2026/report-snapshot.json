@@ -5138,10 +5138,10 @@
     "network": "Nova Cidade Testnet",
     "contract": "0xb20161322d75c7c84e35d6abc2a29263edc52f87",
     "tokenAddress": "0xb20161322d75c7c84e35d6abc2a29263edc52f87",
-    "explorer": "https://testnet.explorer.novaims.unl.pt",
+    "explorer": "https://wattswap.novaims.unl.pt",
     "snapshotISO": "2026-05-25T20:05:10Z",
     "blockHeight": 49566,
     "entryPoint": "0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789",
-    "bundler": "https://testnet.novaims.unl.pt/bundler/"
+    "bundler": "https://wattswap.novaims.unl.pt/bundler/"
   }
 }
