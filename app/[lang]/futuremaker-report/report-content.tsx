@@ -254,7 +254,7 @@ export function ReportContent({ dict, lang }: { dict: ReportDict; lang: string }
       <ReportRelated heading={dict.related} links={[{ href: "/blog/university-career-fair-gamification-future-maker-2026", label: "The Future Maker 2026 case study" }, lang === "pt" ? { href: "/pt/peddy-paper-digital", label: "Peddy paper digital para escolas e universidades" } : { href: "/scavenger-hunt-universities", label: "Scavenger hunt for universities" }]} />
         <footer className="text-center py-10 border-t border-white/[0.04]">
           <a
-            href="https://testnet.explorer.novaims.unl.pt/address/0xE653B7F933cc4194526e23Db6828C6FBd31215f4"
+            href="https://wattswap.novaims.unl.pt/address/0xE653B7F933cc4194526e23Db6828C6FBd31215f4"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[rgba(88,166,255,0.25)] text-[#58A6FF] text-sm hover:border-[#58A6FF] hover:shadow-[0_0_20px_rgba(88,166,255,0.15)] transition-all duration-200 mb-5 cursor-pointer"

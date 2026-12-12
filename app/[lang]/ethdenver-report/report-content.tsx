@@ -282,7 +282,7 @@ export function ReportContent({ dict, quote, lang }: { dict: ReportDict; quote: 
       <ReportRelated heading={dict.related} links={[{ href: "/blog/gamifying-conferences-qr-nfc-scavenger-hunts", label: "How to run a QR and NFC scavenger hunt at a conference" }, lang === "pt" ? { href: "/pt/caca-ao-tesouro-digital-empresas", label: "Caça ao tesouro digital para empresas" } : { href: "/nfc-treasure-hunt", label: "NFC treasure hunt for events" }]} />
         <footer className="text-center py-8 border-t border-[rgba(255,87,177,0.1)]">
           <a
-            href="https://testnet.explorer.novaims.unl.pt/address/0x9732D2360085A6A36E51B9904A7000BFA461B85c"
+            href="https://wattswap.novaims.unl.pt/address/0x9732D2360085A6A36E51B9904A7000BFA461B85c"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[rgba(34,209,238,0.3)] text-[#22D1EE] text-sm hover:border-[#22D1EE] transition-colors mb-4"
