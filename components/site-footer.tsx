@@ -199,10 +199,10 @@ export function SiteFooter({
           <div>
             <h2 className="font-mono text-xs tracking-[0.15em] uppercase text-[#8B949E] mb-4">{dict.contact}</h2>
             <a
-              href="mailto:nova.blockchain.lab@novaims.unl.pt"
+              href="mailto:hello@treasurehunt.pt"
               className="text-sm text-[#58A6FF] border-b border-[rgba(88,166,255,0.2)] hover:border-[#58A6FF] transition-colors duration-300"
             >
-              nova.blockchain.lab@novaims.unl.pt
+              hello@treasurehunt.pt
             </a>
             <Link
               href="/book"

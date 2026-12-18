@@ -187,7 +187,7 @@ export function BookingWidget({
       <aside className="flex flex-col gap-4 lg:gap-5 p-5 sm:p-7 border-b lg:border-b-0 lg:border-r border-[rgba(240,246,252,0.06)]">
         <div className="flex flex-col gap-1.5">
           <span className="font-mono text-[0.7rem] tracking-[0.2em] uppercase text-[#8B949E]">
-            NOVA Blockchain Lab
+            Treasure Hunt
           </span>
           <Heading className="font-display text-2xl sm:text-3xl tracking-wide text-[#E6EDF3]">{dict.heading}</Heading>
         </div>

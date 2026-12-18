@@ -231,8 +231,8 @@
     "dataSummitReport": "Data with Purpose Summit 2026 Report",
     "neiReport": "Noite Europeia dos Investigadores 2026 Report",
     "lgwReport": "Lisboa Games Week 2026 Report",
-    "copyright": "Nova Blockchain Lab. Alle Rechte vorbehalten.",
-    "projectBy": "Ein Projekt von"
+    "copyright": "Treasure Hunt. Alle Rechte vorbehalten.",
+    "projectBy": "Entstanden am"
   },
   "faq": {
     "heading": "Was Veranstalter fragen",
@@ -378,7 +378,7 @@
     "fmBurnedOnMerch": "FM für Merch Verbrannt",
     "peakHour": "Spitzenstunde",
     "viewContract": "Vertrag im Explorer Ansehen",
-    "builtOn": "Gebaut auf Nova Cidade Chain · NOVA Blockchain Lab",
+    "builtOn": "Läuft auf der Nova Cidade Chain · Entstanden am NOVA Blockchain Lab",
     "transactions": "Transaktionen",
     "fmLabel": "FM",
     "fmMintedLabel": "FM Ausgegeben",

@@ -44,7 +44,7 @@ export async function generateMetadata({
       publishedTime: post.date,
       url: `https://www.treasurehunt.pt${prefix}/blog/${slug}`,
       images: [OG_IMAGE],
-      authors: ['NOVA Blockchain Lab'],
+      authors: ['Treasure Hunt'],
     },
     twitter: {
       card: 'summary_large_image',
@@ -135,20 +135,8 @@ export default async function BlogPostPage({
                     '@id': `https://www.treasurehunt.pt/blog/${post.slug}`,
                   },
                   url: `https://www.treasurehunt.pt/blog/${post.slug}`,
-                  author: {
-                    '@type': 'Organization',
-                    name: 'NOVA Blockchain Lab',
-                    url: 'https://novablockchainlab.novaims.unl.pt/',
-                  },
-                  publisher: {
-                    '@type': 'Organization',
-                    name: 'NOVA Blockchain Lab',
-                    url: 'https://www.treasurehunt.pt',
-                    logo: {
-                      '@type': 'ImageObject',
-                      url: 'https://www.treasurehunt.pt/NOVA_Blockchain_Lab-2.png',
-                    },
-                  },
+                  author: { '@id': 'https://www.treasurehunt.pt/#organization' },
+                  publisher: { '@id': 'https://www.treasurehunt.pt/#organization' },
                 },
                 {
                   '@type': 'BreadcrumbList',

@@ -15,7 +15,7 @@ export const tiers: Tier[] = [
     bestFor: "50\u2013200 attendees",
     featured: false,
     cta: "Get Started",
-    mailto: "mailto:nova.blockchain.lab@novaims.unl.pt?subject=Starter%20Package%20Inquiry",
+    mailto: "mailto:hello@treasurehunt.pt?subject=Starter%20Package%20Inquiry",
   },
   {
     name: "Pro",
@@ -24,7 +24,7 @@ export const tiers: Tier[] = [
     featured: true,
     badge: "Most Popular",
     cta: "Get Started",
-    mailto: "mailto:nova.blockchain.lab@novaims.unl.pt?subject=Pro%20Package%20Inquiry",
+    mailto: "mailto:hello@treasurehunt.pt?subject=Pro%20Package%20Inquiry",
   },
   {
     name: "Enterprise",
@@ -32,7 +32,7 @@ export const tiers: Tier[] = [
     bestFor: "1,000+ attendees",
     featured: false,
     cta: "Talk to Us",
-    mailto: "mailto:nova.blockchain.lab@novaims.unl.pt?subject=Enterprise%20Package%20Inquiry",
+    mailto: "mailto:hello@treasurehunt.pt?subject=Enterprise%20Package%20Inquiry",
   },
 ]
 

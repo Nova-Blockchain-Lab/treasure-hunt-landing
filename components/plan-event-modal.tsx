@@ -272,10 +272,10 @@ export function PlanEventModal({
                   <p role="alert" className="text-sm text-[#F0605D]">
                     {dict.error}{" "}
                     <a
-                      href="mailto:nova.blockchain.lab@novaims.unl.pt"
+                      href="mailto:hello@treasurehunt.pt"
                       className="underline"
                     >
-                      nova.blockchain.lab@novaims.unl.pt
+                      hello@treasurehunt.pt
                     </a>
                   </p>
                 )}

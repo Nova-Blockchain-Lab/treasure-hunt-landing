@@ -1,6 +1,6 @@
 # Treasure Hunt — Landing
 
-Marketing site for **Treasure Hunt**, an interactive event-engagement game (QR & NFC scavenger hunt) built by NOVA Blockchain Lab. Deployed at https://www.treasurehunt.pt.
+Marketing site for **Treasure Hunt**, an interactive event-engagement game (QR & NFC scavenger hunt) that started at NOVA Blockchain Lab (NOVA IMS). Deployed at https://www.treasurehunt.pt.
 
 ## Marketing Skills
 
@@ -1140,8 +1140,8 @@ Left alone, on purpose:
   stands, player-hidden tags, afternoon prize hand-out), and links the LGW report.
 - **LinkedIn page** (created 26 Nov 2026): https://www.linkedin.com/company/treasurehunt-pt/
   (admin id 145507632). The footer Contact column links it as plain "LinkedIn"
-  (a brand name, so there is no dictionary key). It is not in the JSON-LD `sameAs`,
-  because that Organization node is NOVA Blockchain Lab, a different entity.
+  (a brand name, so there is no dictionary key). It is the site-wide Organization's only `sameAs`
+  (since 18 Dec 2026 that node is Treasure Hunt, not NOVA Blockchain Lab).
   Keep it a how-to; don't let it restate the report. Blog markdown links render
   only for `/paths` and `https://<edition>.treasurehunt.pt/...`.
 - **The ETHDenver case-study post is merged into `/ethdenver-report`.** Google
@@ -1171,3 +1171,23 @@ Left alone, on purpose:
   overlay stays until `playing`, so there is no black flash on click. To test it
   locally in WebKit, strip the CSP header: `upgrade-insecure-requests` makes
   WebKit rewrite `http://localhost` assets to https and the page never hydrates.
+
+## Attribution: Treasure Hunt, not the lab (18 Dec 2026)
+
+Owner's decision: the site names **Treasure Hunt** as copyright holder,
+publisher and contact. NOVA Blockchain Lab appears only as where it started
+and as host of the Nova Cidade chain. Concretely: `footer.copyright` is
+"Treasure Hunt. All rights reserved." (six dictionaries); the footer label over
+the lab logo is `projectBy` = "Started at" (the key name is historical, the old
+"A project by" was an ownership claim); `builtOn` reads "Runs on Nova Cidade
+Chain · Started at NOVA Blockchain Lab"; the site-wide `Organization` node in
+`components/json-ld.tsx` is Treasure Hunt (`hello@treasurehunt.pt`, logo
+`treasure-hunt-mark.png`), and blog/report JSON-LD `author`/`publisher` point at
+it by `@id`; page metadata `authors/creator/publisher`, the three snapshot
+report footers (`© 2026 Treasure Hunt`), llms.txt and the booking-widget eyebrow
+follow. The public contact is `hello@treasurehunt.pt` everywhere (footer, modal
+error, package mailtos, `PUBLIC_CONTACT` default), which the Cloudflare worker
+fans out to the whole team. Lead notifications (`lib/notify.ts` recipients) and
+the Cal.com account still use NOVA mailboxes; those are internal. Historical
+data (merch names, "Pizza Night, Nova Blockchain Lab") stays as it happened.
+Don't reintroduce the lab as author, publisher, copyright holder or contact.
