@@ -25,10 +25,10 @@ CALCOM_USERNAME=... CALCOM_EVENT_SLUG=... node scripts/check-booking.mjs
 
 `pnpm lint` works now (ESLint 9 flat config in `eslint.config.mjs`; it used to
 fail outright, because the script existed but neither eslint nor a config was
-installed). It currently reports ~32 pre-existing `react-hooks/static-components`
-and `react-hooks/set-state-in-effect` errors in `page-client.tsx`,
-`sticky-cta-bar.tsx`, `text-shimmer.tsx`, `consent-context.tsx` and the report
-`_components`. Left alone deliberately: they touch the A/B variant and consent
+installed). It currently reports ~28 pre-existing `react-hooks/static-components`
+and `react-hooks/set-state-in-effect` errors, in `consent-context.tsx`, the report
+`_components` and a few other non-home files (the home components are clean
+since the Nov 2026 redesign). Left alone deliberately: they touch the consent
 paths. `next build` does not run eslint, so they don't block a deploy. Pinned to
 eslint 9 because `eslint-plugin-react` 7.x breaks on eslint 10.
 
@@ -169,7 +169,7 @@ Six reports, two rendering paths, **no chart dependency anywhere**.
 
 ## Key conventions
 
-- **Home section order** (`page-client.tsx`): Hero → ComicQuest video → SocialProof → **Demo → Features** → Media → HowItWorks → Testimonials → Packages → FAQ → CTA → Footer (proof-first: Demo precedes Features). Section eyebrow ordinals ("01 / Demo", "02 / Features", …) are hand-numbered in the dictionaries to match this DOM order — renumber them if you reorder sections. `SectionDivider`/`Reverse` gradients track the bg bands; Features and Media are both `#06080F` so they sit adjacent with no divider.
+- **Home section order** (`page-client.tsx`, redesigned Nov 2026): Hero (pitch + playable demo) → Results (`#results`) → What you control (`#organizer`) → Packages → FAQ → Booking (`#cta`) → Footer. See **Home redesign (Nov 2026)** below. Backgrounds alternate `#06080F` / `#0A0E14`, so there are no divider components and no eyebrow ordinals.
 - **Two corals, and the split is a contrast rule, not taste.** `#C9433F` is the
   **button** coral: white on it is 4.82:1 (AA); white on `#F0605D` is only
   3.21:1, which failed AA on every primary CTA. So any surface carrying white
@@ -272,7 +272,7 @@ Six reports, two rendering paths, **no chart dependency anywhere**.
 - **Internal links must use `next/link`** (not `<a>` for non-anchor navigation) so the locale prefix logic can stay simple.
 - **PT copy uses proper PT-PT diacritics** (`dictionaries/pt.json` and the PT metadata in `app/[lang]/layout.tsx`). Don't add new PT strings without accents.
 - **Locale prefix:** `en` is at `/`; `pt`, `es`, `it`, `de`, `fr` are at `/<locale>/...`. `/en/*` → `/*` is a permanent 308 via `redirects()` in `next.config.mjs` (config redirects run before middleware; next-intl's own strip is only a 307). **Footer links point at each resource's canonical URL, not at a `/<locale>/` variant** — only the two bilingual reports take a `/pt` prefix (`ptPrefix` in `site-footer.tsx`); the blog, the other four reports and the EN landing pages are always linked unprefixed, so no internal link targets a URL that canonicalises elsewhere.
-- **Sections on the home page link to each other via `#anchor`** (`#hero`, `#demo`, `#what`, `#how`, `#where`, `#packages`, `#cta`).
+- **Sections on the home page link to each other via `#anchor`** (`#hero`, `#results`, `#organizer`, `#packages`, `#faq`, `#cta`). The old `#demo`, `#what`, `#how` and `#media` anchors are gone; inbound links to them land on the top of the page.
 - **JSON-LD:** `components/json-ld.tsx` exports two components. `<JsonLd>` (in `[lang]/layout.tsx`, so every page) carries **only** site-wide nodes: `Organization` + `WebSite`, wired by `@id`. `<HomeJsonLd lang>` (only `[lang]/page.tsx`) adds the home `WebPage` + `SoftwareApplication`. Page-specific nodes belong to the page: `landing-jsonld.tsx` emits `WebPage` + `BreadcrumbList` + `FAQPage`, blog posts emit `BlogPosting` + `BreadcrumbList` inline.
   Three things the Sept 2026 audit removed — do not put them back: (1) **`WebPage`/`BreadcrumbList` in the site-wide graph** — it described the home page on all 11 landing pages and 6 blog posts, giving each two conflicting `WebPage` nodes and two `BreadcrumbList`s; (2) **six past `Event` nodes injected site-wide** (Feb–Jun 2026, still `EventScheduled` with bookable "Free Entry" offers) — they matched neither the page they sat on nor anything upcoming, and made the site surface for other organisers' event names (`/ethdenver-report`: 406 impressions, 0 clicks in 90 days); (3) **`price: "0"` on all three `SoftwareApplication` offers** — the packages in `data/packages.ts` are quote-only via mailto, so that was pricing the product doesn't have. `SoftwareApplication` now ships no `offers` at all.
 - **Static SSG** for everything except `/api/book` and `/api/contact`.
@@ -581,7 +581,7 @@ to its fallback.
 
 **The full name in the confirmation email was from the retired Microsoft
 Bookings flow, not Cal.com.** Verified by reading the actual mailbox: the
-8 Sep messages are `From: Dinis Antunes Palha de Araujo` with subject
+8 Sep messages are `From: <personal Microsoft display name>` with subject
 "New booking: … - 30 minutes meeting", while every Cal.com message (17 Sep) is
 `From: "Cal.com" <hello@cal.com>` with `Organizer: Treasure Hunt`, and even the
 Exchange-generated cancellation reads `From: Treasure Hunt`. Nothing further to
@@ -591,6 +591,55 @@ migration.
 `booking-widget.tsx`'s failure-state link pointed at the retired Microsoft
 Bookings URL until now; it is `https://cal.com/treasurehunt/30min` and has to be
 kept in step with `CALCOM_USERNAME` / `CALCOM_EVENT_SLUG` by hand.
+
+## DNS and inbound mail moved to Cloudflare (10 Oct 2026)
+
+This supersedes the Hostinger/Zoho DNS notes below. **DNS for treasurehunt.pt
+is now on Cloudflare** (account <Dinis personal Gmail>, zone
+`8dd6cff436dd7191e0fa4e18306a658a`, NS `andronicus`/`lilyana.ns.cloudflare.com`).
+The domain is still *registered* at Hostinger, but edit records in Cloudflare;
+hPanel's record list is dead. All 26 records were copied from Hostinger's own
+API (not Cloudflare's scan, which misses the event subdomains). Every Vercel
+A/CNAME is **DNS only (grey cloud)**. Keep it that way, because proxying breaks Vercel's
+cert issuance. A new event subdomain needs a CNAME added in Cloudflare, DNS only.
+
+Inbound mail: **Cloudflare Email Routing catch-all -> Email Worker `treasurehunt-mail`**
+(Workers & Pages, edited in the dashboard). It fans each message out:
+
+```
+dinis@treasurehunt.pt  -> daraujo@novaims.unl.pt, <Dinis personal Gmail>
+andre@treasurehunt.pt  -> aandrade@novaims.unl.pt, <André personal Gmail>
+francisco@treasurehunt.pt -> fribeiro@novaims.unl.pt, <Francisco personal Gmail>
+anything else (hello@, leads@, admin@...) -> all of the above + fribeiro@novaims.unl.pt,
+                         <Francisco personal Gmail> (Francisco), jrpereira@novaims.unl.pt
+```
+
+Core of the script: `Promise.allSettled(to.map(a => message.forward(a)))`, and
+`setReject` only if every forward failed. A destination must be verified under
+Email Routing -> Destination addresses (the person clicks a Cloudflare link);
+until then its forward() fails silently and the others still deliver, so a newly
+verified person starts receiving with no further change. To add a person: add
+and verify the destination, then add the address to the script.
+
+Apex MX is `route1/2/3.mx.cloudflare.net`, apex SPF `v=spf1 include:_spf.mx.cloudflare.net ~all`
+(both managed by Email Routing). Zoho MX/SPF were removed; the Zoho *account*
+still matters because Cal.com writes to the Zoho calendar over CalDAV (no MX
+needed). `zmail._domainkey` and the zoho-verification TXT were kept.
+
+Outbound for people: **Gmail "Send mail as" -> `smtp.resend.com:587` TLS, user
+`resend`, password = a per-person sending-only Resend key** (`gmail-send-as` for
+Dinis, `gmail-send-as-andre` for Andre, `gmail-send-as-francisco` for Francisco), plus Gmail's "reply from the same
+address the message was sent to". Dinis's Gmail has `hello@` and `dinis@`
+configured (10 Oct 2026); Andre and Francisco were emailed the same steps (Francisco got his key in a separate follow-up email). jrpereira@ is Joana.
+NOVA's Microsoft 365 mailboxes cannot send as treasurehunt.pt at all.
+
+Verified 10 Oct 2026: iCloud -> hello@ reached daraujo and the Gmail; a Gmail
+send-as reply from dinis@ with **CC hello@ reached the NOVA inbox**, so CCing
+hello@ is how to keep the team in the loop. One oddity: a message sent through
+the Resend *API* (From vouchers@ To hello@) was accepted by Microsoft and then
+silently dropped (not in Inbox, Junk, OWA search or quarantine), while a direct
+Resend API send to daraujo@ landed fine. Test the forwarding path with a normal
+mail client, not with a Resend API call.
 
 ## Email / DNS facts (checked 17 Sep 2026)
 
@@ -618,7 +667,7 @@ Outlook Calendar app, and that same connection is what powers conflict checking,
 so doing it would start offering slots on top of real meetings. Do not do it.
 
 The Outlook invite's `From` name is the Microsoft 365 mailbox display name
-("Dinis Antunes Palha de Araujo"), set by Exchange when it mails the attendees;
+("<personal Microsoft display name>"), set by Exchange when it mails the attendees;
 Cal.com cannot override it. Two settings look like they would help and do not:
 "Mostrar o e-mail 'Adicionar ao calendário' como organizador" (Setup tab) and
 "Email personalizado para 'Responder a'" (Confirmation tab).
@@ -724,7 +773,7 @@ inbox before and after the switch:
 
 ```
 14:14  Treasure Hunt <hello@cal.com>
-14:14  Dinis Antunes Palha de Araujo <novablockchainlab@novaims.unl.pt>   <- the Exchange invite
+14:14  <personal Microsoft display name> <novablockchainlab@novaims.unl.pt>   <- the Exchange invite
 22:31  Treasure Hunt <hello@cal.com>                            <- after; nothing else
 ```
 
@@ -757,7 +806,7 @@ was always Cal.com's sender. Before the switch the attendee got TWO emails:
 
 ```
 Treasure Hunt <hello@cal.com>                           <- Cal.com, unchanged throughout
-Dinis Antunes Palha de Araujo <novablockchainlab@novaims.unl.pt>  <- Exchange, the one with the name
+<personal Microsoft display name> <novablockchainlab@novaims.unl.pt>  <- Exchange, the one with the name
 ```
 
 Moving the destination to Zoho removed the second. Zoho over CalDAV does not
@@ -825,13 +874,11 @@ Fixed this pass:
   posts already did. All six now link out.
 
 ### Not fixed, and why
-- **The event subdomains are now noindexed in the game apps** (verified
-  7 Oct 2026: every game screen and every subdomain `/report` serves
-  `noindex, nofollow`). The one exception is
-  `futuremaker.treasurehunt.pt/futuremaker-report`, still `index, follow` and a
-  duplicate of `/futuremaker-report` here. Their sitemaps still list those
-  noindexed screens, which is a mixed signal; NEI's sitemap (only `/report`) is
-  the pattern to copy. Both fixes belong in the game repos, not this one.
+- **The event subdomains are indexable again** (2026-11-09, user decision: every
+  edition should be in search). The 21 Sep noindex was reverted in all twelve
+  game repos and their sitemaps were resubmitted under `sc-domain:treasurehunt.pt`.
+  `futuremaker.treasurehunt.pt/futuremaker-report` still duplicates
+  `/futuremaker-report` here.
 - `/trade-show-booth-traffic`: 482 impressions, 2 clicks, position 18 ("booth
   traffic" alone is 236 impressions at 17.9). Title and description are fine —
   this is a position problem, and 807 words is thin for that query.
@@ -904,9 +951,9 @@ dictionaries were corrected, and **500+ checkpoints was an overstatement** (the
 real figure is 401). Since 25 Nov 2026 they are 27,000+ finds / 1,700+ players /
 2,500+ prizes redeemed / 9 events, with per-locale separators (`27.000+`
 pt/es/it/de, `27 000+` fr). The aggregate lives in three
-places that drift independently: `hero.trustBadge` + `demo.stats` + `cta.trustSignal`
-in the dictionaries, the `stats` array in every `data/landing/*.ts`, and
-`llms.txt`. Update all three when a report ships.
+places that drift independently: `hero.trustBadge` (exact sums since the Nov 2026
+redesign) plus `data/home-events.ts` for the home, the `stats` array in every
+`data/landing/*.ts`, and `llms.txt`. Update all three when a report ships.
 
 **Orphaned copy is gone.** `data/features.ts`, `data/how-it-works.ts` and
 `data/marquee-items.ts` were imported by nothing (the home reads the
@@ -999,8 +1046,9 @@ quote-only), and the dead `nav.useCases` key.
 
 **How it works is exactly three player steps, by operator decision:** tap a
 treasure (an NFC tag) and get points; use the map to find the ones still
-missing; redeem points at the store. Do not grow it back into a longer list or
-re-add infrastructure copy to that section. The SEO landing pages'
+missing; redeem points at the store. Since the Nov 2026 redesign those three
+steps are the hero's playable demo, not a section. Do not grow it back into a
+longer list or re-add infrastructure copy. The SEO landing pages'
 `steps` blocks are organiser-side (we hide / they play / you watch) and were
 deliberately left alone; they must stay distinct per page anyway.
 
@@ -1013,8 +1061,7 @@ is expected:
 - **Page with redirect (3):** `http://treasurehunt.pt`, `https://treasurehunt.pt`,
   `http://www.` -> `https://www.` by 308. Correct; leave it.
 - **Excluded by noindex (1):** `nei.treasurehunt.pt/`, the game screen.
-  Intentional. This bucket will grow as Google recrawls the other noindexed
-  game subdomains. That is the desired end state, not a regression.
+  Intentional at the time; reverted 2026-11-09 (see **Not fixed, and why**).
 - **Soft 404 (1):** `datasummit.treasurehunt.pt/leaderboard`, already noindex.
 - **Crawled, not indexed (74):** ~55 are `_next/static` JS/CSS/woff2 on the game
   subdomains (render resources; never indexable, ignore), plus game screens,
@@ -1033,6 +1080,108 @@ URL in the top search box, press Enter, click "Request indexing". The quota is
 about 10 per day per property. A URL Inspection API pass over the sitemap
 (`POST searchconsole.googleapis.com/v1/urlInspection/index:inspect`) gives
 per-URL coverage state and is the quickest way to see what is still missing.
+
+**Request indexing works fast here.** The 12 URLs requested on 7 Oct were all
+indexed within hours (22 -> 34 of 39 the same day). The five that stayed out
+were exactly the five not requested: `/springbootcamp-report`, both `/pt`
+reports, `/it/caccia-al-tesoro-aziendale`, `/fr/chasse-au-tresor-entreprise`.
+
+**Cloud check.** Service account `th-gsc-readonly@graphic-ring-205711` has no
+GCP roles and Restricted (read-only) access to `sc-domain:treasurehunt.pt`,
+subwayskaters.pt, 40lovelisbon.pt, ringverde.pt, www.blockchainconfluence2026.com
+and wattswap.vercel.app (added through the GSC Users page; there is no API for
+it). The Claude Code routine `trig_01ALosGjzipz1CNUVeqbAuQA` embeds one of its
+keys and runs every Monday 08:07 UTC with no end date. Since 9 Nov 2026 it
+covers every sitemap of every property the account can read (so a new edition
+is covered once its sitemap is submitted under `sc-domain:treasurehunt.pt`),
+about 180 URLs. It clones all 19 site repos, inspects each URL, fetches the
+un-indexed ones as Googlebot, opens `claude/indexing-<date>` PRs for technical
+causes (never pushes to main) and push-notifies the URLs to request by hand.
+Edit or stop it at claude.ai/code/routines. URL Inspection answers about one
+call every 2 to 7 s per account however many run in parallel, so a full pass
+takes 5 to 30 min. The routine API drops `environment_variables`, so the key
+stays in the prompt.
+Mint a token from a key with a JWT signed by `openssl dgst -sha256 -sign`; a
+brand-new key returns `invalid_grant` for about a minute.
+
+## Passport photo keys (removed)
+
+`app/api/photo-key` (photo keys for the ETHGlobal Mumbai 2026 passport) was removed
+from main on 2026-11-09 and lives on branch `ethglobal-passport`. Its env vars
+(`PHOTO_MASTER_KEY`, `PHOTO_KEY_RELAY_SECRET`, `ARKIV_*`) are still set on Vercel;
+keep `PHOTO_MASTER_KEY`, stored passport photos cannot be decrypted without it.
+
+## Booking reason is required (19 Nov 2026)
+
+Every booking must say what the call is about, enforced in three places that
+have to stay in step: `required` on the notes textarea in `booking-widget.tsx`,
+a 400 in `app/api/book/route.ts`, and "Notas Adicionais" set to **Obrigatório**
+in the Cal.com event type's booking form. The notes go to Cal.com as
+`bookingFieldsResponses.notes` (the built-in field's slug), which is what the
+confirmation email prints. Until this change they went in `metadata.notes`,
+which Cal.com stores but shows nobody, so no booking email ever had a reason.
+Verified without creating a booking: POST to `/v2/bookings` at an unavailable
+time returns `{notes}error_required_field` without the field and a
+`ConflictException` with it.
+
+Gotchas from the same session:
+- **Cal.com login is `hello@treasurehunt.pt` + password**, stored in the macOS
+  Keychain as "Cal.com (Treasure Hunt)" (reset 19 Nov 2026). Relaunching Brave
+  logged the session out. The dashboard shows a Terms of Service popup
+  occasionally; only the user can accept it, and it blocks every click.
+- The dashboard moved event types to `/links`; the 30 min event is
+  `app.cal.com/links/1cE8Wk8h228vrRj4VG6iF1?tabName=bookingForm`. The schedule
+  is `app.cal.com/availability/2379183`; a date override saves on its own
+  ("Guardar" stays disabled), and expires by itself after the date.
+- A booking can be cancelled with a reason, no login needed, from the "Cancel"
+  link in its confirmation email (`cal.com/booking/<uid>?cancel=true`). The
+  reason is mailed to the attendee and guests. The v2 API has no
+  "request reschedule".
+- To mail a lead as `hello@`: Gmail (dinis.palha) compose, sender "Treasure
+  Hunt <hello@treasurehunt.pt>". With a prefilled `to=` the From row is hidden
+  until the recipients line is clicked. Bcc `hello@` keeps the team in the loop.
+- **Cancelling a booking leaves its event in the Zoho calendar.** On 19 Nov two
+  bookings cancelled through the public cancel link stayed on Cal.com's
+  destination calendar (Zoho, `admin@`), and Zoho mailed its own "Criado
+  lembrete de evento" reminder 15 min before each. That goes to `admin@` only
+  (so the whole team via the catch-all, never the attendee) and reads like a new
+  booking. Delete the event in calendar.zoho.eu, or ignore it.
+
+## Home redesign (Nov 2026)
+
+Designed on a claude.ai canvas, then ported. Goal: compact, explicit,
+interactive, no template look. Eleven sections became six.
+
+- **Hero** (`hero-section.tsx`): visible h1 (the LCP, never animated), then a
+  playable demo: a floor plan with six maze-logo checkpoints. Tapping adds 100
+  points, 300 unlocks "redeem bucket hat", and a second panel shows the
+  organizer's live view (visited vs still-quiet spots). All copy is in
+  `hero.demo`; the room and spot names are arrays in a fixed order, matched to
+  `ROOMS` / `SPOTS` positions in the component.
+- **Results** (`results-section.tsx`): one bar per event with a public report
+  (7), numbers from `data/home-events.ts`, titles/locations from
+  `results.events`. Clicking a row fills the detail card and its report link
+  (`ptPrefix` rule as in the footer). NEI's bar is stand visits, not finds; its
+  card labels say so. The user asked for it to look like the other bars.
+- **What you control** (`features-section.tsx`): the four organizer levers,
+  `ComicQuestVideo` (now a plain `<figure>`), two photos, Nick's quote.
+- **Packages**: a log-scale attendee slider (20 to 3,000) highlights the fitting
+  tier; the CTA passes that tier to the booking modal as `packageTier`.
+- **FAQ**: native `<details>`. **Booking** (`cta-section.tsx`): opens the modal.
+- The navbar keeps the CTA visible on mobile (beside the hamburger), which is
+  why `sticky-cta-bar.tsx` was deleted. The logo there is
+  `public/treasure-hunt-mark.png` (128 px, served `unoptimized`).
+- **Scroll animations are CSS scroll-driven** (`.sd-rise`, `.sd-grow` in
+  `globals.css`, `animation-timeline: view()`), inside `@supports` and
+  `prefers-reduced-motion: no-preference`. No JS, no listeners. Browsers
+  without support show the page static, which is the intended fallback.
+- Deleted with it: `demo-section`, `social-proof-strip`, `media-section`,
+  `how-it-works-section`, `testimonials-section`, `sticky-cta-bar`,
+  `number-ticker`, `text-shimmer`, `data/demo-phones.ts`, and the `demo`,
+  `socialProof`, `howItWorks`, `stickyCta` dictionary sections (288 keys now).
+  The partner logo strip and the interview videos are no longer on the home.
+- Dictionaries were migrated by text splicing, not a JSON round-trip, so the
+  non-home sections kept their bytes. Do the same for the next big change.
 
 ## SEO audit, 24 Nov 2026
 
