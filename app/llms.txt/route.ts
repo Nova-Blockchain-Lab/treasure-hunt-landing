@@ -6,8 +6,9 @@ const BASE = 'https://www.treasurehunt.pt'
 
 const body = `# Treasure Hunt
 
-> Interactive event engagement game (a QR and NFC scavenger hunt) built by NOVA
-> Blockchain Lab at NOVA IMS, Lisbon. Attendees play in the phone browser with
+> Interactive event engagement game (a QR and NFC scavenger hunt) from Lisbon.
+> It started at NOVA Blockchain Lab (NOVA IMS) and runs on the lab's Nova Cidade
+> chain. Attendees play in the phone browser with
 > no app download, scan NFC tags or QR codes placed around a venue, climb a live
 > leaderboard, and spend points on real items in a built-in merch store.
 > Organisers choose where checkpoints go, so the game drives foot traffic to
@@ -101,7 +102,7 @@ English (${BASE}), Portuguese (${BASE}/pt), Spanish (${BASE}/es), Italian
 translated in all six; the landing pages and blog are written per language.
 
 ## Contact
-NOVA Blockchain Lab, NOVA IMS, Lisbon, Portugal. nova.blockchain.lab@novaims.unl.pt
+Treasure Hunt, Lisbon, Portugal. hello@treasurehunt.pt
 `
 
 export const dynamic = 'force-static'

@@ -166,7 +166,7 @@ export function SiteFooter({ snapshot }: { snapshot: Snapshot }) {
             color: "var(--text-muted)",
           }}
         >
-          <span className="font-mono">© 2026 Nova IMS · Nova Blockchain Lab</span>
+          <span className="font-mono">© 2026 Treasure Hunt</span>
           <span className="font-mono">/report · public · v1.0.0</span>
         </div>
       </div>

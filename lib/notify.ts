@@ -20,7 +20,7 @@ const CONTACT_TO = (
 
 const CONTACT_FROM = process.env.CONTACT_FROM || "Treasure Hunt <leads@treasurehunt.pt>"
 
-export const PUBLIC_CONTACT = process.env.PUBLIC_CONTACT || "nova.blockchain.lab@novaims.unl.pt"
+export const PUBLIC_CONTACT = process.env.PUBLIC_CONTACT || "hello@treasurehunt.pt"
 
 export type SendResult =
   | { ok: true }

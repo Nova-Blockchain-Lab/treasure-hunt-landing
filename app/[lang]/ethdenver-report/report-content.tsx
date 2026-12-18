@@ -305,8 +305,8 @@ export function ReportContent({ dict, quote, lang }: { dict: ReportDict; quote: 
               url: 'https://www.treasurehunt.pt/ethdenver-report',
               mainEntityOfPage: 'https://www.treasurehunt.pt/ethdenver-report',
               image: ['https://www.treasurehunt.pt/ethdenver-home.png'],
-              author: { '@type': 'Organization', name: 'NOVA Blockchain Lab' },
-              publisher: { '@type': 'Organization', name: 'NOVA Blockchain Lab', url: 'https://www.treasurehunt.pt' },
+              author: { '@id': 'https://www.treasurehunt.pt/#organization' },
+              publisher: { '@id': 'https://www.treasurehunt.pt/#organization' },
             }),
           }}
         />

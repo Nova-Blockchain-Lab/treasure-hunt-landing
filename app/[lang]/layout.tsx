@@ -75,9 +75,9 @@ export async function generateMetadata({
     title,
     description,
     keywords,
-    authors: [{ name: 'NOVA Blockchain Lab', url: BASE }],
-    creator: 'NOVA Blockchain Lab',
-    publisher: 'NOVA Blockchain Lab',
+    authors: [{ name: 'Treasure Hunt', url: BASE }],
+    creator: 'Treasure Hunt',
+    publisher: 'Treasure Hunt',
     robots: {
       index: true,
       follow: true,

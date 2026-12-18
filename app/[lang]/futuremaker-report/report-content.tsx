@@ -278,8 +278,8 @@ export function ReportContent({ dict, lang }: { dict: ReportDict; lang: string }
               url: 'https://www.treasurehunt.pt/futuremaker-report',
               mainEntityOfPage: 'https://www.treasurehunt.pt/futuremaker-report',
               image: ['https://www.treasurehunt.pt/fm-logo.png'],
-              author: { '@type': 'Organization', name: 'NOVA Blockchain Lab' },
-              publisher: { '@type': 'Organization', name: 'NOVA Blockchain Lab', url: 'https://www.treasurehunt.pt' },
+              author: { '@id': 'https://www.treasurehunt.pt/#organization' },
+              publisher: { '@id': 'https://www.treasurehunt.pt/#organization' },
             }),
           }}
         />

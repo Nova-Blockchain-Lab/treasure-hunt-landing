@@ -362,7 +362,7 @@ export function ReportContent() {
             View Contract on Explorer
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
-          <p className="text-xs text-[#8B949E]">Built on Nova Cidade Chain · NOVA Blockchain Lab</p>
+          <p className="text-xs text-[#8B949E]">Runs on Nova Cidade Chain · Started at NOVA Blockchain Lab</p>
         </footer>
 
         {/* JSON-LD */}
@@ -378,8 +378,8 @@ export function ReportContent() {
               url: 'https://www.treasurehunt.pt/springbootcamp-report',
               mainEntityOfPage: 'https://www.treasurehunt.pt/springbootcamp-report',
               image: [OG_IMAGE],
-              author: { '@type': 'Organization', name: 'NOVA Blockchain Lab' },
-              publisher: { '@type': 'Organization', name: 'NOVA Blockchain Lab', url: 'https://www.treasurehunt.pt' },
+              author: { '@id': 'https://www.treasurehunt.pt/#organization' },
+              publisher: { '@id': 'https://www.treasurehunt.pt/#organization' },
             }),
           }}
         />
