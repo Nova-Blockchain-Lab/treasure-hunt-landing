@@ -32,6 +32,14 @@ since the Nov 2026 redesign). Left alone deliberately: they touch the consent
 paths. `next build` does not run eslint, so they don't block a deploy. Pinned to
 eslint 9 because `eslint-plugin-react` 7.x breaks on eslint 10.
 
+## Hosting (Cloudflare Workers)
+
+- Worker `treasure-hunt-landing`, built with OpenNext. Push to `main` deploys it (`.github/workflows/deploy.yml`); by hand: `pnpm cf:deploy`.
+- `treasurehunt.pt` redirects to `www` through a second Worker, `apex/` (`wrangler deploy -c apex/wrangler.jsonc`).
+- Public `NEXT_PUBLIC_*` values are in `.env.production`. Secrets: `wrangler secret put NAME`. They cannot be read back, and a deploy does not touch them.
+- Pages are served as built and `revalidate` does nothing. Data that must refresh goes in a dynamic route with `s-maxage`, like `app/api/slots`.
+- `worker.ts` holds the CDN caching rule. Run `pnpm cf:check` after editing it.
+
 ## Locales / i18n
 
 Six locales: `en` (default, unprefixed) plus `pt`, `es`, `it`, `de`, `fr` under
@@ -376,8 +384,7 @@ Rules from those files that apply every time:
 - Every number must be traceable to a report. Never quote an outside benchmark we cannot source.
 - The home h1 is the LCP element: never animate it.
 - How to play is exactly three steps: tap a treasure, use the map, redeem at the store.
-- DNS is on Cloudflare. Keep Vercel records "DNS only": proxying breaks their certificates.
-- `vercel env pull` shows sensitive values as empty. That does not mean they are missing.
+- DNS is on Cloudflare. The site records belong to the Workers: change them through the Worker's domains, not by hand.
 - Test bookings with `BOOKING_ATTENDEES=""`, so colleagues are not emailed.
 - The webhook relay forwards the raw body byte for byte and always answers 200 once the signature is good.
-- Keep `PHOTO_MASTER_KEY` on Vercel: stored passport photos cannot be decrypted without it.
+- `PHOTO_MASTER_KEY` exists only in the Vercel project `treasure-hunt-landing`, which must not be deleted before the key is saved elsewhere: stored passport photos cannot be decrypted without it.
