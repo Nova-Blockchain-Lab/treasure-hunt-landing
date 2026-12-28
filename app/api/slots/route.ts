@@ -26,16 +26,17 @@ const TIME_ZONE = "GMT Standard Time"
 
 // getStaffAvailability takes ~15 s on EVERY call, warm or cold (measured: 13.9,
 // 15.5, 15.4 s). That is upstream and cannot be tuned, so the only fix is that
-// no visitor is ever on the other end of it: this route is prerendered and
-// revalidated in the background, making it a CDN hit for everyone. The 15 s is
-// paid by a regeneration nobody is waiting on.
+// no visitor is ever on the other end of it: the CDN keeps the answer and
+// refreshes it in the background (CACHE below), so the 15 s is paid by a
+// refresh nobody is waiting on. Not `force-static`: on Cloudflare prerendered
+// output is never regenerated, which would freeze the slots at build time.
 //
 // It follows that the response body must NOT depend on the moment it was
 // generated, or the cached copy is wrong as soon as it is served. So the
 // already-past slots are dropped client-side (see components/booking-widget)
 // rather than here.
-export const dynamic = "force-static"
-export const revalidate = 300
+export const dynamic = "force-dynamic"
+const CACHE = { headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=86400" } }
 
 type AvailabilityItem = {
   status: string
@@ -79,7 +80,7 @@ export async function GET() {
         location: CALCOM_LOCATION,
         slots: await calcomSlots(iso(start), iso(end)),
       }
-      return NextResponse.json(body)
+      return NextResponse.json(body, CACHE)
     } catch (err) {
       console.error("slots: cal.com availability lookup failed", err)
       return NextResponse.json({ error: "Availability unavailable" }, { status: 503 })
@@ -99,10 +100,6 @@ export async function GET() {
         startDateTime: { dateTime: `${iso(start)}T00:00:00`, timeZone: TIME_ZONE },
         endDateTime: { dateTime: `${iso(end)}T23:59:59`, timeZone: TIME_ZONE },
       }),
-      // Deliberately no `cache` option: under force-static Next pins any
-      // `no-store` fetch to force-cache anyway, which would freeze the Data
-      // Cache entry forever. Left alone, the fetch inherits the segment's
-      // revalidate and expires in step with the route.
     })
 
     if (!res.ok) throw new Error(`Bookings responded ${res.status}`)
@@ -119,12 +116,11 @@ export async function GET() {
         .filter((i) => i.status === "BOOKINGSAVAILABILITYSTATUS_AVAILABLE")
         .flatMap(slotsIn),
     }
-    return NextResponse.json(body)
+    return NextResponse.json(body, CACHE)
   } catch (err) {
     console.error("slots: Bookings availability lookup failed", err)
-    // A failure is cached for `revalidate` seconds like any other response, so
-    // the widget shows its "book on Microsoft's page" fallback for at most that
-    // long before the next regeneration heals it.
+    // Not cached, so the widget's "book on Microsoft's page" fallback lasts only
+    // until the next visitor.
     return NextResponse.json({ error: "Availability unavailable" }, { status: 503 })
   }
 }

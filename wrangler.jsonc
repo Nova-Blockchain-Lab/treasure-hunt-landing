@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "treasure-hunt-landing",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "images": { "binding": "IMAGES" },
+  "cache": { "enabled": true },
+  "observability": { "enabled": true },
+  // Files the server reads with fs: shipped at the same relative path (/bundle).
+  "find_additional_modules": true,
+  "base_dir": ".",
+  "rules": [
+    { "type": "Text", "globs": ["data/**/*.json"], "fallthrough": false },
+    { "type": "Data", "globs": ["**/*.bin"], "fallthrough": false },
+    // Nothing else from the repo is uploaded; the app itself is already bundled.
+    { "type": "ESModule", "globs": ["none/*.mjs"], "fallthrough": false },
+    { "type": "CommonJS", "globs": ["none/*.cjs"], "fallthrough": false }
+  ]
+}

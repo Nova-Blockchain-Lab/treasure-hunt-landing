@@ -2,7 +2,6 @@ import { OG_IMAGE } from "@/lib/og-image"
 import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
 import { Bebas_Neue, Tomorrow, Roboto_Mono } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
 import { ConsentProvider } from '@/lib/consent-context'
 import { GA4Script } from '@/components/ga4-script'
 import { CookieConsentBanner } from '@/components/cookie-consent-banner'
@@ -164,7 +163,6 @@ export default async function LangLayout({
             <GA4Script />
             <CookieConsentBanner />
           </PostHogProvider>
-          <Analytics />
         </ConsentProvider>
         <JsonLd />
       </body>

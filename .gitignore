@@ -35,3 +35,10 @@ next-env.d.ts
 skills-lock.json
 .env*
 !.env.example
+
+# cloudflare
+/.open-next/
+/.wrangler/
+.dev.vars*
+# public NEXT_PUBLIC_* values only; secrets are in `wrangler secret`
+!.env.production

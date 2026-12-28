@@ -13,7 +13,6 @@ import { PageJsonLd } from '@/components/page-jsonld'
 // Static-rendered. Snapshot file is checked into the repo and only
 // changes when the operator runs a regen script.
 export const dynamic = "force-static"
-export const revalidate = 86400
 
 export default async function ReportPage() {
   const snapshot = await readSnapshot()
