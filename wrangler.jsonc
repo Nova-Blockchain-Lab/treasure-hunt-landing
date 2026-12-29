@@ -10,7 +10,8 @@
   "workers_dev": false,
   "observability": { "enabled": true },
   // The DNS record of each host must exist and be proxied; its content is not used.
-  "routes": [{ "pattern": "www.treasurehunt.pt/*", "zone_name": "treasurehunt.pt" }],
+  // https only: http goes to the redirect Worker (treasurehunt-apex, in the landing repo).
+  "routes": [{ "pattern": "https://www.treasurehunt.pt/*", "zone_name": "treasurehunt.pt" }],
   // Files the server reads with fs: shipped at the same relative path (/bundle).
   "find_additional_modules": true,
   "base_dir": ".",
