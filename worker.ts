@@ -1,4 +1,4 @@
-// Cloudflare entry point: the OpenNext worker, plus two things Vercel did for us.
+// Cloudflare entry point: the OpenNext worker, plus what Vercel did for us (https redirect and header included).
 // @ts-ignore built by `opennextjs-cloudflare build`
 import app from "./.open-next/worker.js"
 
@@ -59,11 +59,17 @@ async function image(req: Request, env: any, ctx: unknown): Promise<Response> {
 
 export default {
   async fetch(req: Request, env: any, ctx: unknown): Promise<Response> {
-    const isImage = new URL(req.url).pathname === "/_next/image"
+    const url = new URL(req.url)
+    if (url.protocol === "http:" && url.hostname !== "localhost") {
+      url.protocol = "https:"
+      return Response.redirect(url.href, 308)
+    }
+    const isImage = url.pathname === "/_next/image"
     const res: Response = await (isImage ? image(req, env, ctx) : app.fetch(req, env, ctx))
     if (res.status === 101) return res
     const out = new Response(res.body, res)
     out.headers.set("Cloudflare-CDN-Cache-Control", edgeCacheControl(req, res))
+    if (!out.headers.has("Strict-Transport-Security")) out.headers.set("Strict-Transport-Security", "max-age=63072000")
     const cc = res.headers.get("cache-control")
     if (cc) out.headers.set("Cache-Control", browserCacheControl(cc))
     return out

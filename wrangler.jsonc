@@ -7,7 +7,10 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "images": { "binding": "IMAGES" },
   "cache": { "enabled": true },
+  "workers_dev": false,
   "observability": { "enabled": true },
+  // The DNS record of each host must exist and be proxied; its content is not used.
+  "routes": [{ "pattern": "www.treasurehunt.pt/*", "zone_name": "treasurehunt.pt" }],
   // Files the server reads with fs: shipped at the same relative path (/bundle).
   "find_additional_modules": true,
   "base_dir": ".",
